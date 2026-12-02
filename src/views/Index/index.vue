@@ -109,31 +109,6 @@ const clearDrawInfo = async () => {
             src="https://www.mbcstyle.cn/projects/static/lego2026harry/foot-bar.png" 
             alt=""
         />
-
-        <!-- 抽奖页面 -->
-        <!-- <div v-show="pageNum == 1" class="draw-page">
-            
-            <div class="tips"></div>
-            
-            <div class="result-container" v-show="isShowDrawResult" @click="clearDrawInfo">
-                <div class="result-bg">
-
-                    <div class="lucky-dog" v-if="isLuckyDog" @click.stop>
-                        <div class="qrcode-container">
-                            <div class="qrcode-area">
-                                <vue-qr :text="qrCode" :size="qrCodeSize" :margin="qrCodeMargin"></vue-qr>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="not-lucky-dog" v-else @click.stop>
-                        <div class="navigate" @click="linkToH5"></div>
-                    </div> 
-                </div>
-                
-                
-            </div>
-        </div> -->
     </div>
 
 </template>
@@ -223,97 +198,6 @@ const clearDrawInfo = async () => {
         height: auto;
         display: block;
         z-index: 999;
-    }
-
-
-    // 抽奖界面的设计
-    .draw-page {
-        position: absolute;
-        top: 0rem;
-        left: 0rem;
-        width: 100%;
-        height: 100%;
-
-        .tips {
-            position:absolute;
-            margin-left: 50%;
-            transform: translateX(-50%);
-            top: 6.4rem;
-            width: 3.4333rem;
-            height: .8466rem;
-            background: url("https://www.mbcstyle.cn/projects/static/ciie2026lego/抽奖文字操作提示.png") top center no-repeat;
-            background-size: 100% 100%;
-
-        }
-
-        // 抽奖结果容器
-        .result-container {
-            position: absolute;
-            top: 0rem;
-            left: 0rem;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, .7);    // 注意，不能用opacity，会影响到子元素也有透明度的
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            .result-bg {
-                width: 3.9066rem;
-                height: 4.0133rem;
-                background: url("https://www.mbcstyle.cn/projects/static/ciie2026lego/弹窗背景.png") top center no-repeat;
-                background-size: 100% 100%;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-
-                // 中奖弹窗
-                .lucky-dog {
-                    width: 1.8266rem;
-                    height: 2.4533rem;
-                    background: url("https://www.mbcstyle.cn/projects/static/ciie2026lego/恭喜中奖.png") top center no-repeat;
-                    background-size: 100% 100%;
-                    z-index: 1;
-                
-                    .qrcode-container {
-                        margin-top: .73rem;
-                        margin-left: .22rem;
-                        // background-color: black;
-
-                        // .qrcode-area {
-                        //     width: 1.4rem;
-                        //     height: 1.4rem;
-                        //     background-color: white;
-                        //     opacity: 1;
-                        //     display: flex;
-                        //     align-items: center;
-                        //     justify-content: center;
-                        // }
-
-                    }
-                }
-
-                // 未中奖弹窗
-                .not-lucky-dog {
-                    width: 2.0266rem;
-                    height: .48rem;
-                    background: url("https://www.mbcstyle.cn/projects/static/ciie2026lego/谢谢参与.png") top center no-repeat;
-                    background-size: 100% 100%;
-                    .navigate {
-                        position: absolute;
-                        top: 2.25rem;
-                        margin-left: 50%;
-                        transform: translateX(-50%);
-                        width: 2.1rem;
-                        height: .8rem;
-                    }
-                }
-            }
-            
-        }
-
-
-
-
     }
 }
 </style>

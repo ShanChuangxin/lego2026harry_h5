@@ -98,10 +98,14 @@ onMounted(() => getLuckyNum())
 <template>
     <div class="page-body">
         <!-- 通用内容 -->
-        <div class="index-logo"></div>
-        <div class="slogan-cn"></div>
-        <div class="slogan-en"></div>
-        <div class="statement"></div>
+         <div class="logo-container">
+            <img 
+                class="logo-bg"    
+                src="https://www.mbcstyle.cn/projects/static/lego2026harry/logo.png" 
+                alt=""
+            />
+        </div>
+        <div class="slogan"></div>
 
         <!-- 扫描主界面 -->
         <div class="check-index" v-show="pageNum == 0">
@@ -129,95 +133,52 @@ onMounted(() => getLuckyNum())
             </div>
 
         </div>
+
+        <div class="statement"></div>
+        <img 
+            class="foot"
+            src="https://www.mbcstyle.cn/projects/static/lego2026harry/foot-bar.png" 
+            alt=""
+        />
     </div>
 </template>
 
 <style lang="scss" scoped>
 .page-body {
-    // 通用页面
+     // 通用设计
     position: absolute;
     width: 100vw;
     height: 100vh;
     overflow: hidden;
-    // background: url("https://www.mbcstyle.cn/projects/lego/2025/images/bg.jpg") top center no-repeat;
-    // background-size: cover;
-    background-color: black;
+    background: url("https://www.mbcstyle.cn/projects/static/lego2026harry/bg.jpg") top center no-repeat;
+    background-size: cover;
 
     // logo加主题
-    .index-logo {
-        margin: .4rem 0 0 .4rem;
-        width: .62rem;
-        height: .6266rem;
-        background: url("https://www.mbcstyle.cn/projects/static/ciie2026lego/logo.jpg") top center no-repeat;
-        background-size: 100% 100%;
+    .logo-container {
+        width: 100%;
+        .logo-bg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        // position: absolute;
+        // margin-left: 50%;
+        // transform: translateX(-50%);
+        // width: .62rem;
+        // height: .6266rem;
+        // background: url("https://www.mbcstyle.cn/projects/static/ciie2026lego/logo.jpg") top center no-repeat;
+        // background-size: 100% 100%;
     }
 
-    // 游戏主题
-    .slogan-cn {
+    // 标题
+    .slogan {
         position: absolute;
-        top: 1.2rem;
+        top: 2.8rem;
         margin-left: 50%;
         transform: translateX(-50%);
-        width: .6933rem;
-        height: .7666rem;
-        background: url("https://www.mbcstyle.cn/projects/static/ciie2026lego/slogan-cn.png") top center no-repeat;
-        background-size: 100% 100%;
-    }
-    // .slogan-en {
-    //         position: absolute;
-    //         top: 2.2rem;
-    //         margin-left: 50%;
-    //         transform: translateX(-50%);
-    //         width: 2.8266rem;
-    //         height: 3.6933rem;
-    //         background: url("https://www.mbcstyle.cn/projects/static/ciie2026lego/slogan-en.png") top center no-repeat;
-    //         background-size: 100% 100%;
-    //         z-index: 1;
-    // }
-    // /* 黑色半透明遮罩 */
-    // .slogan-en::after {
-    //     content: "";
-    //     position: absolute;
-    //     top: 0;
-    //     left: 0;
-    //     width: 100%;
-    //     height: 100%;
-    //     background: rgba(0, 0, 0, 0.6);
-    // }
-    .slogan-en {
-        position: absolute;
-        top: 2.2rem;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 2.8266rem;
-        height: 3.6933rem;
-
-        background: url("https://www.mbcstyle.cn/projects/static/ciie2026lego/slogan-en.png")
-            top center no-repeat;
-        background-size: 100% 100%;
-
-        /* 限制内部层叠 */
-        isolation: isolate;
-        z-index: 0;
-    }
-
-    .slogan-en::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.6);
-        z-index: -1;
-    }
-
-    // 免责声明
-    .statement {
-        position: absolute;
-        bottom: .5rem;
-        margin-left: 50%;
-        transform: translateX(-50%);
-        width: 3.96rem;
-        height: .19333rem;
-        background: url("https://www.mbcstyle.cn/projects/static/ciie2026lego/privacy.png") top center no-repeat;
+        width: 4.0333rem;
+        height: .96rem;
+        background: url("https://www.mbcstyle.cn/projects/static/lego2026harry/slogan.png") top center no-repeat;
         background-size: 100% 100%;
     }
 
@@ -360,6 +321,29 @@ onMounted(() => getLuckyNum())
             //     background-size: 100% 100%;
             // }
         }
+    }
+
+    // 免责声明
+    .statement {
+        position: absolute;
+        bottom: .4rem;
+        margin-left: 50%;
+        transform: translateX(-50%);
+        width: 2.3533rem;
+        height: .28rem;
+        background: url("https://www.mbcstyle.cn/projects/static/lego2026harry/statement.png") top center no-repeat;
+        background-size: 100% 100%;
+    }
+
+    // 底部
+    .foot {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        display: block;
+        z-index: 999;
     }
 }
 </style>
