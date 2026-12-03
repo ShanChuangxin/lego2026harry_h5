@@ -1,79 +1,128 @@
+
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
 import { Toast } from 'vant'
 import vueQr from 'vue-qr/src/packages/vue-qr.vue'
-import { getUserInfoAPI, withdrawAPI, clearDrawInfoAPI } from '@/apis/user'
-import type { UserInfo } from '@/types/user'
-// import { configH5ToMp } from '@/utils/wechatLibrary';
+import { getUserInfoAPI, clearCheckInfoAPI } from '@/apis/user'
+import { useUserStore } from '@/stores/user'
 
+const userStore = useUserStore()
 
+// 二维码内容：默认使用固定二维码
+const qrCode = ref('1024ART')
 
-// 定义用户信息
-let auth_code = ""
-const userInfo = ref<UserInfo>()
-
-// 定义qrcode相关信息
-const qrCode = ref('1024ART1024ART1024ART')
-// const qrCodeSize = ref(107.5)
+// 二维码配置
 const qrCodeSize = ref(150)
 const qrCodeMargin = ref(0)
-const flowStatus = ref('0')
 
-const route = useRoute()
+// 页面初始化状态
+const loading = ref(true)
+
+// 生成随机字符串
+function getRandom(length = 10, type = 0): string {
+    const digits = '0123456789'
+    const letters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+    let seed = digits
+
+    if (type === 1) {
+        seed = letters
+    } else if (type === 2) {
+        seed = digits + letters
+    }
+
+    let result = ''
+
+    for (let i = 0; i < length; i++) {
+        const index = Math.floor(Math.random() * seed.length)
+        result += seed[index]
+    }
+
+    return result
+}
+
+// 生成新的 UserId
+function createUserId(): string {
+    return Date.now().toString(36) + getRandom(8, 2)
+}
+
+// 初始化用户二维码
 const loadUserInfo = async () => {
-    console.log("获取的参数信息为：", route.query);
-    if (route.query.authCode) {
+    loading.value = true
 
-        auth_code = route.query.authCode as string
-        console.log("auth_code: ", auth_code)
-        const res = await getUserInfoAPI({ auth_code})           
-        console.log(res)
-        if (res.data.errcode == 0) {
-            userInfo.value = res.data.data
-            qrCode.value = res.data.data!.qr_code!
-            flowStatus.value = res.data.data!.flow_status!
+    try {
+        // 1. 读取本地持久化 UserId
+        const localUserId = userStore.getUserId()
 
-            // 开启允许抽奖
-            isAdminDraw = true;
+        // 2. 如果本地已经存在 UserId，直接生成二维码
+        if (localUserId) {
+            qrCode.value = localUserId
 
-            // 状态记录
-            if ('0' == res.data.data!.flow_status) { // 首次进入
-                // pageNum.value = 0 // 跳转到首页面
-                pageNum.value = 1   // 有Landing Page了不需要首页了
-            } else {
-                isHideDraw.value = true;    // 遮盖抽奖按钮
-                pageNum.value = 1 // 跳转到抽奖页面
-                isLuckyDog.value = res.data.data!.draw_status!    // 更新抽奖结果状态
-                qrCode.value = res.data.data!.qr_code!    // 更新二维码信息
-                isShowDrawResult.value = true;  // 显示抽奖结果弹窗
-            }
-        } else {
-            Toast(res.data.errmsg)
+            console.log('读取本地 UserId：', localUserId)
+            console.log('直接加载已有二维码')
+
+            return
         }
-    } else {
-        Toast("参数不正确，请重新扫描太阳码进入~")
+
+        // 3. 本地没有 UserId，生成新的 UserId
+        const newUserId = createUserId()
+
+        console.log('本地没有 UserId，生成新的：', newUserId)
+
+        // 4. 向服务器同步 UserId
+        const res = await getUserInfoAPI({
+            user_id: newUserId
+        })
+
+        // 5. 判断服务器同步结果
+        if (res.data.errcode === 0) {
+
+            // 同步成功：保存到 Pinia（插件自动持久化）
+            userStore.setUserId(newUserId)
+
+            // 绘制新 UserId 对应的二维码
+            qrCode.value = newUserId
+
+            console.log('服务器同步成功')
+            console.log('UserId 已持久化')
+            console.log('加载个人二维码：', newUserId)
+
+        } else {
+
+            // 同步失败：使用固定二维码
+            qrCode.value = '1024ART'
+
+            console.log('服务器同步失败：', res.data.errmsg)
+
+            Toast('网络不佳，请稍后重试')
+        }
+
+    } catch (error) {
+
+        // 请求异常：使用固定二维码
+        qrCode.value = '1024ART'
+
+        console.error('UserId 初始化异常：', error)
+
+        Toast('网络不佳，请稍后重试')
+
+    } finally {
+        loading.value = false
     }
 }
 
-onMounted(() => loadUserInfo())
+// 页面加载
+onMounted(() => {
+    loadUserInfo()
+})
 
-// 抽奖结果相关
-const isShowDrawResult = ref(false) // 是否显示中奖弹窗
-const isLuckyDog = ref(false)   // 是否中奖，默认不中奖
-// const luckyDrawInfo = ref('个人二维码')   // 中奖结果信息
-// 关掉抽奖弹窗
-function linkToH5() {
-    // window.location.href = "https://legotrademark.chic-mkt.com/index?open_id=oVw8JtxOQq2_pdoxJPzesjzvTn84#/"; // 可能要做openid的拼接
-    window.location.href = "https://news.lego.cn/legotrademark"; // 可能要做openid的拼接
-}
 
 // debug
 // 清除用户抽奖信息
 const clearDrawInfo = async () => {
-    return; // 关闭清除用户抽奖信息功能
+    // return; // 关闭清除用户抽奖信息功能
     console.log("清除用户信息中..")
-    const res = await clearDrawInfoAPI({ user_id: userInfo.value.user_id })
+    const res = await clearCheckInfoAPI({ user_id: qrCode.value })
     console.log(res)
     if (res.data.errcode == 0) {
         console.log("清除成功")
@@ -97,10 +146,10 @@ const clearDrawInfo = async () => {
                 alt=""
             />
         </div>
-        <div class="slogan"></div>
+        <div class="slogan" @click="clearDrawInfo"></div>
         <div class="qr-bg">
             <div class="qrcode-area">
-                <vue-qr :text="qrCode" :size="qrCodeSize" :margin="qrCodeMargin"></vue-qr>
+                <vue-qr v-if="!loading" :text="qrCode" :size="qrCodeSize" :margin="qrCodeMargin"></vue-qr>
             </div>
         </div>
         <div class="statement"></div>

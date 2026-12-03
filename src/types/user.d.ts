@@ -3,17 +3,9 @@
 
 // 用户信息
 export type UserInfo = {
-    auth_code?: stirng;
     user_id?: string;
     qr_code?: string;
-    draw_status?: boolean;
-    draw_time?: boolean | string;
     verify_status?: boolean;
-    flow_status?: string;
-    nick_name?: string;
-    avatar?: string;
-    join_time?: string;
-
 }
 
 // 请求抽奖

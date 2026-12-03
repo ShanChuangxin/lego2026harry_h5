@@ -54,6 +54,6 @@ export const checkPrizeAPI = (data: { qr_code: string }): Promise<AxiosResponse<
 
 // debug接口
 // 清除用户抽奖信息
-export const clearDrawInfoAPI = (data: UserInfo): Promise<AxiosResponse<ResponseType<CheckResult>>> => {
+export const clearCheckInfoAPI = (data: UserInfo): Promise<AxiosResponse<ResponseType<CheckResult>>> => {
     return httpInstance.post<ResponseType<CheckResult>>('clear_draw_info', data);
 }

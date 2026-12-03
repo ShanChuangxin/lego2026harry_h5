@@ -222,7 +222,7 @@ onMounted(() => getLuckyNum())
                 font-size: .24rem;
                 font-weight: 700;
                 // color: #762a54;
-                color: rgb(203, 51, 46);
+                color: white;
             }
             // .check-num::before {
             //     content: '';
