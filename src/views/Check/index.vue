@@ -9,7 +9,7 @@ const pageNum = ref(0)
 
 // 扫描结果控制
 const checkNum = ref(0) // 核销人数
-const isCorrect = ref(true)    // 是否核销成功
+const isCorrect = ref(false)    // 是否核销成功
 const checkPrizeData = async (data) => {
     console.log("data:", data)
     const res = await checkPrizeAPI(data)
@@ -49,17 +49,20 @@ async function scanQrCode() {
         console.log('扫码结果:', result);
 
         const res = await checkPrizeAPI({ qr_code: result });
-        pageNum.value = 1;
         console.log("服务器校验结果", res);
-        if (res.data.errcode === 0) {
+        if (res.data.errcode !== 0) {
+            Toast(res.data.errmsg || '核销失败');
+            isCorrect.value = false; 
+            pageNum.value = 1;
+            return;
+        } else {
+            
             checkNum.value = res.data.data.check_num
             isCorrect.value = res.data.data.check_status
+            pageNum.value = 1;
             if (!res.data.data.check_status){
                 Toast(res.data.data.check_status_msg);
             }
-        } else {
-            checkNum.value = res.data.data.check_num;
-            Toast(res.data.errmsg)
         } 
     } catch (err) {
         console.log('扫码取消或失败:', err);

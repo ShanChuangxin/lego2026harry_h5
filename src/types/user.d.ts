@@ -23,7 +23,7 @@ export type ResposeDraw = {
 
 // 已核销中奖人数
 export type LuckyNum = {
-    lucky_num: number;
+    check_num: number;
 }
 
 // 核销结果
