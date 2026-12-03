@@ -58,6 +58,7 @@ async function scanQrCode() {
                 Toast(res.data.data.check_status_msg);
             }
         } else {
+            checkNum.value = res.data.data.check_num;
             Toast(res.data.errmsg)
         } 
     } catch (err) {
@@ -88,7 +89,7 @@ const getLuckyNum = async () => {
     const res = await getLuckyNumAPI();
     console.log(res);
     if (res.data.errcode == 0){
-        checkNum.value = res.data.data.lucky_num
+        checkNum.value = res.data.data.check_num;
     }
 }
 onMounted(() => getLuckyNum())
