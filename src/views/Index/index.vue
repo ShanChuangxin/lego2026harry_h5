@@ -120,7 +120,7 @@ onMounted(() => {
 // debug
 // 清除用户抽奖信息
 const clearDrawInfo = async () => {
-    // return; // 关闭清除用户抽奖信息功能
+    return; // 关闭清除用户抽奖信息功能
     console.log("清除用户信息中..")
     const res = await clearCheckInfoAPI({ user_id: qrCode.value })
     console.log(res)
